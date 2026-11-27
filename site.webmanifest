@@ -1,15 +1,25 @@
 {
   "name": "Studio for Good",
   "short_name": "Studio for Good",
-  "start_url": "./",
+  "start_url": "/",
   "display": "browser",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "assets/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
