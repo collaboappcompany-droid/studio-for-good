@@ -12,35 +12,37 @@
   const next = document.querySelector('[data-scroll="1"]');
   const position = document.querySelector('.row-position');
   let frame = 0;
-  const updateControls = () => {
-    const items = [...track.children];
-    const max = track.scrollWidth - track.clientWidth;
-    previous.disabled = track.scrollLeft <= 3;
-    next.disabled = track.scrollLeft >= max - 3;
-    const nearest = items.reduce((best, item, i) => Math.abs(item.offsetLeft - items[0].offsetLeft - track.scrollLeft) < Math.abs(items[best].offsetLeft - items[0].offsetLeft - track.scrollLeft) ? i : best, 0);
-    position.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-  };
-  const move = direction => {
-    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
-    track.scrollBy({left: direction * step, behavior: scrollStyle()});
-  };
-  document.querySelectorAll('[data-scroll]').forEach(button => button.addEventListener('click', () => move(Number(button.dataset.scroll))));
-  track.addEventListener('keydown', event => {
-    // Never intercept link activation or browser shortcuts.
-    if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1);
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault(); track.scrollTo({left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: scrollStyle()});
-    }
-  });
-  track.addEventListener('scroll', () => {
-    cancelAnimationFrame(frame); frame = requestAnimationFrame(updateControls);
-  }, {passive: true});
-  window.addEventListener('resize', updateControls);
-  if (window.ResizeObserver) new ResizeObserver(updateControls).observe(track);
-  document.fonts?.ready.then(updateControls);
-  updateControls();
+  if (track) {
+    const updateControls = () => {
+      const items = [...track.children];
+      const max = track.scrollWidth - track.clientWidth;
+      previous.disabled = track.scrollLeft <= 3;
+      next.disabled = track.scrollLeft >= max - 3;
+      const nearest = items.reduce((best, item, i) => Math.abs(item.offsetLeft - items[0].offsetLeft - track.scrollLeft) < Math.abs(items[best].offsetLeft - items[0].offsetLeft - track.scrollLeft) ? i : best, 0);
+      position.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    };
+    const move = direction => {
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      track.scrollBy({left: direction * step, behavior: scrollStyle()});
+    };
+    document.querySelectorAll('[data-scroll]').forEach(button => button.addEventListener('click', () => move(Number(button.dataset.scroll))));
+    track.addEventListener('keydown', event => {
+      // Never intercept link activation or browser shortcuts.
+      if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault(); track.scrollTo({left: event.key === 'Home' ? 0 : track.scrollWidth, behavior: scrollStyle()});
+      }
+    });
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame); frame = requestAnimationFrame(updateControls);
+    }, {passive: true});
+    window.addEventListener('resize', updateControls);
+    if (window.ResizeObserver) new ResizeObserver(updateControls).observe(track);
+    document.fonts?.ready.then(updateControls);
+    updateControls();
+  }
   const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', updateHeader, {passive: true});
   updateHeader();
