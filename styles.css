@@ -27,3 +27,37 @@
 
 /* Vector icons avoid platform emoji substitution. */
 .icon{display:inline-block;vertical-align:middle;width:16px;height:16px;flex-shrink:0}.arrow .icon{width:18px;height:18px}.film-play .icon{width:20px;height:20px;margin-left:3px}.card-open .icon{width:19px;height:19px}.about-mark .icon{width:40px;height:40px}.hero-bottom>a .icon{width:17px;height:17px}.footer>a:last-child{gap:8px}.track-bottom .icon{width:22px;height:18px}.button-yellow .icon{width:14px;height:14px}
+
+/* Pillar redesign, 18 Dec 2026 */
+.hero h1{font-size:clamp(60px,7.6vw,118px);line-height:1.0;letter-spacing:-.015em;margin-top:0;max-width:900px}
+.hero h1 span{color:var(--yellow)}
+.featured-title[hidden]{display:none}
+.separator{color:#a9a6a0}
+.anchor-alias{display:block;position:relative;top:-110px;visibility:hidden}
+.pillars .section-intro{font-size:13px}
+.pillar{border-top:1px solid #ffffff22;margin-top:56px;padding-top:44px}
+.pillar-head{display:grid;grid-template-columns:minmax(150px,24%) 1fr;gap:32px;align-items:start}
+.pillar-index{font-family:Poppins,Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:.21em;text-transform:uppercase;color:#fff;padding-top:12px}
+.pillar-index span{color:var(--yellow);margin-right:12px}
+.pillar-title{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.005em;text-transform:uppercase}
+.pillar-label{margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.pillar-copy{max-width:640px;margin-top:18px;font-size:14px;line-height:1.9;color:#c3c0b9}
+.pillar-label+.pillar-copy{margin-top:10px}
+.pillar-films{margin-top:36px;padding-left:calc(24% + 32px)}
+.pillar-films .films-heading{margin-bottom:18px;justify-content:space-between}
+.pillar-films .films-heading .eyebrow{color:var(--muted)}
+.pillar-feature{margin:32px 0 0 calc(24% + 32px);max-width:680px;border-left:2px solid var(--yellow);padding:4px 0 4px 26px}
+.pillar-feature .eyebrow{color:var(--yellow)}
+.pillar-feature h4{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:10px;text-transform:uppercase}
+.pillar-year{color:var(--yellow)}
+.pillar-feature p:last-child{margin-top:12px;font-size:14px;line-height:1.9;color:#c3c0b9}
+.pillar-note{margin:24px 0 0 calc(24% + 32px);max-width:680px;font-size:13px;line-height:1.8;color:#a9a6a0}
+#shows>.text-link{margin:18px 0 0 calc(24% + 32px)}
+.collabo{border-top:1px solid #ffffff22}
+.collabo-main{display:grid;grid-template-columns:1fr 1fr;gap:12%;align-items:end}
+.collabo h2{font-size:clamp(48px,6vw,92px)}
+.collabo .eyebrow{color:var(--yellow);margin-bottom:18px}
+.collabo-copy .lead{font-size:20px;line-height:1.6}
+.collabo-copy .text-link{margin-top:18px}
+@media(max-width:800px){.pillar-head{grid-template-columns:1fr;gap:14px}.pillar-index{padding-top:0}.pillar-films,.pillar-feature,.pillar-note,#shows>.text-link{padding-left:0;margin-left:0}.pillar-films{padding-left:0}.collabo-main{grid-template-columns:1fr;gap:28px}}
+@media(max-width:560px){.hero h1{font-size:52px;max-width:340px;line-height:1.0}.pillar{margin-top:40px;padding-top:32px}.pillar-copy,.pillar-feature p:last-child{font-size:13px}.collabo-copy .lead{font-size:18px}}

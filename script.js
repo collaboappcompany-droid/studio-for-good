@@ -101,7 +101,7 @@
     poster.src = `assets/video/${slide.file}-poster.jpg`;
     document.querySelector('.featured-title').textContent = slide.title;
     document.querySelector('.hero-note').textContent = `Now showing: ${slide.title}`;
-    watch.href = `https://youtu.be/${slide.id}`;watch.dataset.film = slide.id;watch.dataset.title = slide.title;watch.setAttribute('aria-label',`Watch the film: ${slide.title}`);
+    if (watch) {watch.href = `https://youtu.be/${slide.id}`;watch.dataset.film = slide.id;watch.dataset.title = slide.title;watch.setAttribute('aria-label',`Watch the film: ${slide.title}`); }
     indicators.forEach((button,i) => button.setAttribute('aria-pressed',String(i === active)));
     sync();
   };
