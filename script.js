@@ -52,8 +52,8 @@
   const pauseButton = document.querySelector('.hero-motion');
   const muteButton = document.querySelector('.billboard-mute');
   const watch = document.querySelector('.featured-watch');
-  // Top carousel: show-poster placeholders until shoot footage is ready (Taiwo, 22 Dec 2026).
-  const slides = [{title:'In a World with No Sat Nav',duration:8},{title:'Valued Company',duration:8},{title:'Young _______ Retreat',duration:8}];
+  // Top carousel: the two films, then the three show posters as placeholders until shoot footage is ready (Taiwo, 22 Dec 2026: "The carousel should have the 2 films and the 3 shows not just the 3 shows").
+  const slides = [{title:'ONIJA',note:'Now showing',duration:8},{title:'LOST JUDGEMENT',note:'Now showing',duration:8},{title:'In a World with No Sat Nav',note:'Coming soon',duration:8},{title:'Valued Company',note:'Coming soon',duration:8},{title:'Young _______ Retreat',note:'Coming soon',duration:8}];
   const posters = [...document.querySelectorAll('.hero-show-poster')];
   const indicators = [...document.querySelectorAll('[data-slide]')];
   const interval = 8000;
@@ -85,7 +85,7 @@
     const slide = slides[active];
     posters.forEach((img,i) => img.classList.toggle('is-active', i === active));
     document.querySelector('.featured-title').textContent = slide.title;
-    document.querySelector('.hero-note').textContent = `Coming soon: ${slide.title}`;
+    document.querySelector('.hero-note').textContent = `${slide.note}: ${slide.title}`;
     if (watch) {watch.href = `https://youtu.be/${slide.id}`;watch.dataset.film = slide.id;watch.dataset.title = slide.title;watch.setAttribute('aria-label',`Watch the film: ${slide.title}`); }
     indicators.forEach((button,i) => button.setAttribute('aria-pressed',String(i === active)));
     sync();
@@ -95,7 +95,7 @@
   document.querySelector('.billboard-next').addEventListener('click',() => selectSlide(active+1));
   pauseButton.addEventListener('click',() => {
     paused = !paused;pauseButton.textContent = paused ? 'Play' : 'Pause';
-    pauseButton.setAttribute('aria-label',paused ? 'Play upcoming shows' : 'Pause upcoming shows');pauseButton.setAttribute('aria-pressed',String(paused));sync();
+    pauseButton.setAttribute('aria-label',paused ? 'Play featured films and shows' : 'Pause featured films and shows');pauseButton.setAttribute('aria-pressed',String(paused));sync();
   });
   muteButton?.addEventListener('click',() => {
     muted = !muted && player.querySelector('video')?.muted === false;
