@@ -52,9 +52,11 @@
   const pauseButton = document.querySelector('.hero-motion');
   const muteButton = document.querySelector('.billboard-mute');
   const watch = document.querySelector('.featured-watch');
-  const slides = [{id:'UwECZYNUYkA',title:'ONIJA',file:'onija',duration:10.1},{id:'2oeLH7cJjDM',title:'LOST JUDGEMENT',file:'lost-judgement',duration:10.541666667}];
+  // Top carousel: show-poster placeholders until shoot footage is ready (Taiwo, 22 Dec 2026).
+  const slides = [{title:'In a World with No Sat Nav',duration:8},{title:'Valued Company',duration:8},{title:'Young _______ Retreat',duration:8}];
+  const posters = [...document.querySelectorAll('.hero-show-poster')];
   const indicators = [...document.querySelectorAll('[data-slide]')];
-  const interval = 14000;
+  const interval = 8000;
   let active = 0, paused = false, muted = true, hovered = false, focused = false;
   try {muted = sessionStorage.getItem('sfg-sound') !== 'on';} catch {}
   let timer, remaining = interval, started = 0;
@@ -65,32 +67,13 @@
     if(video){video.pause();video.currentTime=0;video.removeAttribute('src');video.load();}
     player.replaceChildren();
   };
-  const syncVideo = () => {
-    if(reducedMotion.matches){resetPlayer();return;}
-    let video=player.querySelector('video');
-    if(!video || video.dataset.slide !== String(active)) {
-      resetPlayer();video=document.createElement('video');
-      video.dataset.slide=String(active);video.muted=muted;video.defaultMuted=true;
-      video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='metadata';
-      video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');video.tabIndex=-1;
-      video.poster=`assets/video/${slides[active].file}-poster.jpg`;
-      video.src=`assets/video/${slides[active].file}-${window.innerWidth<=700 ? 1280 : 1920}.mp4`;
-      player.append(video);
-    }
-    video.muted=muted;
-    if(paused || document.hidden || dialogOpen()) {video.pause();return;}
-    video.play().catch(()=>{
-      if(player.firstElementChild!==video || paused || document.hidden || dialogOpen() || reducedMotion.matches) return;
-      if(!muted && !video.paused) return;
-      if(!muted){video.muted=true;muteButton.textContent='Enable sound';muteButton.setAttribute('aria-label','Enable sound for featured film');muteButton.setAttribute('aria-pressed','false');video.play().catch(()=>{});}
-    });
-  };
+  const syncVideo = () => { resetPlayer(); };
   const stopTimer = () => {
     if (timer !== undefined) { clearTimeout(timer); timer = undefined; remaining = Math.max(0,remaining - (performance.now()-started)); }
   };
   const sync = () => {
     stopTimer(); syncVideo();
-    pauseButton.hidden = reducedMotion.matches; muteButton.hidden = reducedMotion.matches;
+    pauseButton.hidden = reducedMotion.matches; if (muteButton) muteButton.hidden = reducedMotion.matches;
     hero.dataset.rotation = suspended() ? 'paused' : 'playing';
     if (!suspended()) {
       started = performance.now();
@@ -100,9 +83,9 @@
   const selectSlide = index => {
     stopTimer();active = (index+slides.length)%slides.length;remaining = Math.max(interval,slides[active].duration*1000);
     const slide = slides[active];
-    poster.src = `assets/video/${slide.file}-poster.jpg`;
+    posters.forEach((img,i) => img.classList.toggle('is-active', i === active));
     document.querySelector('.featured-title').textContent = slide.title;
-    document.querySelector('.hero-note').textContent = `Now showing: ${slide.title}`;
+    document.querySelector('.hero-note').textContent = `Coming soon: ${slide.title}`;
     if (watch) {watch.href = `https://youtu.be/${slide.id}`;watch.dataset.film = slide.id;watch.dataset.title = slide.title;watch.setAttribute('aria-label',`Watch the film: ${slide.title}`); }
     indicators.forEach((button,i) => button.setAttribute('aria-pressed',String(i === active)));
     sync();
@@ -112,9 +95,9 @@
   document.querySelector('.billboard-next').addEventListener('click',() => selectSlide(active+1));
   pauseButton.addEventListener('click',() => {
     paused = !paused;pauseButton.textContent = paused ? 'Play' : 'Pause';
-    pauseButton.setAttribute('aria-label',paused ? 'Play featured films' : 'Pause featured films');pauseButton.setAttribute('aria-pressed',String(paused));sync();
+    pauseButton.setAttribute('aria-label',paused ? 'Play upcoming shows' : 'Pause upcoming shows');pauseButton.setAttribute('aria-pressed',String(paused));sync();
   });
-  muteButton.addEventListener('click',() => {
+  muteButton?.addEventListener('click',() => {
     muted = !muted && player.querySelector('video')?.muted === false;
     try {sessionStorage.setItem('sfg-sound',muted ? 'off' : 'on');} catch {}
     muteButton.textContent = muted ? 'Sound off' : 'Sound on';
@@ -134,9 +117,11 @@
     if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) selectSlide(active+(dx<0 ? 1 : -1));
     touchStart=undefined;
   },{passive:true});
-  muteButton.textContent=muted ? 'Sound off' : 'Sound on';
-  muteButton.setAttribute('aria-label',muted ? 'Sound off. Turn sound on' : 'Sound on. Turn sound off');
-  muteButton.setAttribute('aria-pressed',String(!muted));
+  if (muteButton) {
+    muteButton.textContent=muted ? 'Sound off' : 'Sound on';
+    muteButton.setAttribute('aria-label',muted ? 'Sound off. Turn sound on' : 'Sound on. Turn sound off');
+    muteButton.setAttribute('aria-pressed',String(!muted));
+  }
   selectSlide(0);
   const filmDialog = document.querySelector('.film-dialog');
   let filmLink;
